@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Probability – Conceptual Understanding & Exam Preparation | FinTech</title>
+<style>
+  :root {
+    --primary: #1a365d;
+    --secondary: #2b6cb0;
+    --accent: #3182ce;
+    --success: #276749;
+    --warning: #c05621;
+    --danger: #c53030;
+    --light: #f7fafc;
+    --border: #e2e8f0;
+    --text: #2d3748;
+    --muted: #718096;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    line-height: 1.7;
+    color: var(--text);
+    background: #edf2f7;
+    font-size: 16px;
+  }
+  .container { max-width: 980px; margin: 0 auto; padding: 20px; }
+  header {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    padding: 2.5rem 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+  header h1 { font-size: 1.9rem; margin-bottom: 0.5rem; }
+  header p { opacity: 0.9; font-size: 1.05rem; }
+  nav {
+    background: white;
+    border-radius: 10px;
+    padding: 1.2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    position: sticky;
+    top: 10px;
+    z-index: 100;
+  }
+  nav h3 { margin-bottom: 0.8rem; color: var(--primary); font-size: 1rem; }
+  nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  nav a {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    background: var(--light);
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--secondary);
+    font-size: 0.9rem;
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+  nav a:hover { background: var(--secondary); color: white; }
+  section {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+  h2 {
+    color: var(--primary);
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+  }
+  h3 {
+    color: var(--secondary);
+    margin: 1.8rem 0 0.8rem;
+    font-size: 1.25rem;
+  }
+  h4 {
+    color: var(--primary);
+    margin: 1.4rem 0 0.6rem;
+    font-size: 1.1rem;
+  }
+  p { margin-bottom: 1rem; }
+  ul, ol { margin: 0.8rem 0 1rem 1.5rem; }
+  li { margin-bottom: 0.4rem; }
+  .box {
+    background: #ebf8ff;
+    border-left: 5px solid var(--accent);
+    padding: 1.2rem;
+    border-radius: 0 8px 8px 0;
+    margin: 1.2rem 0;
+  }
+  .warning-box {
+    background: #fffaf0;
+    border-left: 5px solid var(--warning);
+    padding: 1.2rem;
+    border-radius: 0 8px 8px 0;
+    margin: 1.2rem 0;
+  }
+  .success-box {
+    background: #f0fff4;
+    border-left: 5px solid var(--success);
+    padding: 1.2rem;
+    border-radius: 0 8px 8px 0;
+    margin: 1.2rem 0;
+  }
+  .danger-box {
+    background: #fff5f5;
+    border-left: 5px solid var(--danger);
+    padding: 1.2rem;
+    border-radius: 0 8px 8px 0;
+    margin: 1.2rem 0;
+  }
+  .formula {
+    background: #1a202c;
+    color: #e2e8f0;
+    padding: 1.2rem 1.5rem;
+    border-radius: 8px;
+    font-family: 'Courier New', monospace;
+    font-size: 1.15rem;
+    text-align: center;
+    margin: 1.2rem 0;
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.2rem 0;
+    font-size: 0.95rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 0.7rem 0.9rem;
+    text-align: left;
+  }
+  th { background: var(--primary); color: white; }
+  tr:nth-child(even) { background: #f7fafc; }
+  .keyword {
+    display: inline-block;
+    background: #bee3f8;
+    color: #2b6cb0;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    margin: 0.15rem;
+    font-weight: 600;
+  }
+  .step {
+    background: #f7fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    margin: 0.8rem 0;
+  }
+  .step-num {
+    display: inline-block;
+    background: var(--secondary);
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 28px;
+    font-weight: bold;
+    margin-right: 0.6rem;
+    font-size: 0.9rem;
+  }
+  .challenge {
+    background: linear-gradient(135deg, #744210, #c05621);
+    color: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin: 1.5rem 0;
+  }
+  .challenge h4 { color: #faf089; margin-top: 0; }
+  .solution {
+    background: #f0fff4;
+    border: 2px solid #68d391;
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin: 1rem 0 2rem;
+  }
+  .solution h4 { color: var(--success); margin-top: 0; }
+  .recap {
+    background: #edf2f7;
+    border-radius: 10px;
+    padding: 1.3rem;
+    margin-top: 2rem;
+  }
+  .flowchart {
+    background: white;
+    border: 2px dashed var(--accent);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    text-align: center;
+  }
+  .flow-item {
+    display: inline-block;
+    background: #ebf8ff;
+    border: 2px solid var(--accent);
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    margin: 0.4rem;
+    font-weight: 600;
+  }
+  .arrow { color: var(--accent); font-size: 1.4rem; margin: 0 0.3rem; }
+  .compare-table td:first-child { font-weight: 600; width: 28%; }
+  .toc-list { columns: 2; column-gap: 2rem; }
+  .toc-list li { break-inside: avoid; }
+  footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  @media (max-width: 700px) {
+    .toc-list { columns: 1; }
+    nav ul { flex-direction: column; }
+    header h1 { font-size: 1.5rem; }
+  }
+  .highlight { background: #fefcbf; padding: 0.1rem 0.3rem; border-radius: 3px; }
+  code { background: #edf2f7; padding: 0.15rem 0.4rem; border-radius: 4px; font-family: monospace; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>Probability – Conceptual Understanding & Exam Preparation</h1>
+  <p>A complete ground-up guide for FinTech, Accounting & Finance students.<br>
+  Goal: Learn to <strong>think</strong> like a probability student, not memorize formulas.</p>
+</header>
+
+<nav>
+  <h3>Quick Navigation</h3>
+  <ul>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#topic1">1. What is Probability</a></li>
+    <li><a href="#topic2">2. Types of Probability</a></li>
+    <li><a href="#topic3">3. Events & Sample Space</a></li>
+    <li><a href="#topic4">4. Complementary Events</a></li>
+    <li><a href="#topic5">5. Mutually Exclusive</a></li>
+    <li><a href="#topic6">6. Non-Mutually Exclusive</a></li>
+    <li><a href="#topic7">7. Independent Events</a></li>
+    <li><a href="#topic8">8. Dependent Events</a></li>
+    <li><a href="#topic9">9. Conditional Probability</a></li>
+    <li><a href="#topic10">10. Total Probability</a></li>
+    <li><a href="#topic11">11. Bayes’ Theorem</a></li>
+    <li><a href="#decision">Formula Decision System</a></li>
+    <li><a href="#which-formula">Which Formula?</a></li>
+    <li><a href="#exam">Final Mixed Exam</a></li>
+  </ul>
+</nav>
+
+<!-- ===================== ROADMAP ===================== -->
+<section id="roadmap">
+  <h2>Complete Roadmap of Topics</h2>
+  <p>Based on your uploaded course materials (Assignment 2, Conditional Probability notes, Probability Summer notes, and related Excel work), here is the exact sequence we will follow. We start from zero and build upward.</p>
+  
+  <ol class="toc-list">
+    <li><strong>Topic 1</strong> – What is Probability? (Why it matters in FinTech)</li>
+    <li><strong>Topic 2</strong> – Three Types of Probability (Classical, Experimental, Subjective)</li>
+    <li><strong>Topic 3</strong> – Random Experiment, Outcome, Sample Space, Event</li>
+    <li><strong>Topic 4</strong> – Complementary Events</li>
+    <li><strong>Topic 5</strong> – Mutually Exclusive Events + Addition Rule</li>
+    <li><strong>Topic 6</strong> – Non-Mutually Exclusive Events + General Addition Rule</li>
+    <li><strong>Topic 7</strong> – Independent Events + Multiplication Rule</li>
+    <li><strong>Topic 8</strong> – Dependent Events (without replacement)</li>
+    <li><strong>Topic 9</strong> – Conditional Probability</li>
+    <li><strong>Topic 10</strong> – Law of Total Probability</li>
+    <li><strong>Topic 11</strong> – Bayes’ Theorem (special deep training)</li>
+  </ol>
+
+  <div class="box">
+    <strong>How to use this guide:</strong><br>
+    Study one topic fully before moving to the next. After each topic you will find a short “How to Identify” recap. Later sections train you to choose the correct formula under exam pressure.
+  </div>
+</section>
+
+<!-- ===================== TOPIC 1 ===================== -->
+<section id="topic1">
+  <h2>Topic 1: What is Probability?</h2>
+
+  <h3>A. What is it?</h3>
+  <p>Probability is simply a number that tells us <strong>how likely</strong> something is to happen.</p>
+  <ul>
+    <li>0 means impossible (will never happen)</li>
+    <li>1 means certain (must happen)</li>
+    <li>Numbers between 0 and 1 mean possible (higher number = more likely)</li>
+  </ul>
+  <p>In FinTech, accounting and banking we almost never have certainty. Probability helps us measure and manage that uncertainty.</p>
+
+  <h3>B. How do I recognize it in a question?</h3>
+  <p>Look for phrases such as:</p>
+  <p>
+    <span class="keyword">what is the probability</span>
+    <span class="keyword">how likely</span>
+    <span class="keyword">chance that</span>
+    <span class="keyword">find P(…)</span>
+    <span class="keyword">likelihood</span>
+  </p>
+
+  <h3>C. Why does it matter in FinTech?</h3>
+  <ul>
+    <li>Banks estimate the chance a customer will default on a loan.</li>
+    <li>Investors estimate the chance a stock will rise.</li>
+    <li>Payment systems estimate the chance a transaction will fail.</li>
+    <li>Insurance companies price policies using probability of claims.</li>
+    <li>Auditors use probability when sampling transactions.</li>
+  </ul>
+
+  <h3>D. Formula (Classical starting point)</h3>
+  <div class="formula">
+    P(Event) = Number of favourable outcomes ÷ Total possible outcomes
+  </div>
+  <p>This is the simplest form. We will meet more advanced formulas later.</p>
+
+  <h3>E. Solved Example 1 – Very Easy</h3>
+  <div class="step">
+    <span class="step-num">1</span>
+    <strong>Question:</strong> A fair coin is tossed. What is the probability of getting Heads?
+  </div>
+  <div class="step">
+    <span class="step-num">2</span>
+    Favourable outcomes = 1 (Heads)<br>
+    Total outcomes = 2 (Heads or Tails)
+  </div>
+  <div class="step">
+    <span class="step-num">3</span>
+    P(Heads) = 1/2 = 0.5
+  </div>
+  <p><strong>Meaning:</strong> There is a 50% chance of getting Heads.</p>
+
+  <h3>F. Solved Example 2 – University Level (from your style)</h3>
+  <div class="step">
+    <span class="step-num">1</span>
+    A FinTech company processes 200 digital transactions in one hour:<br>
+    JazzCash 80, Easypaisa 60, Bank transfer 40, Credit/debit card 20.
+  </div>
+  <div class="step">
+    <span class="step-num">2</span>
+    One transaction is selected randomly. Find the probability it is a JazzCash transaction.
+  </div>
+  <div class="step">
+    <span class="step-num">3</span>
+    Favourable = 80<br>
+    Total = 200<br>
+    P(JazzCash) = 80/200 = 0.4
+  </div>
+  <p><strong>Meaning:</strong> There is a 40% chance the randomly selected transaction is JazzCash.</p>
+
+  <h3>G. Solved Example 3 – Exam Level</h3>
+  <p>An online banking system has 500 pending transactions. 180 are successful, 120 are pending verification, 200 have failed. Find the probability that a randomly selected transaction is either successful or pending verification.</p>
+  <div class="step">
+    <span class="step-num">1</span>
+    Favourable = 180 + 120 = 300<br>
+    Total = 500
+  </div>
+  <div class="step">
+    <span class="step-num">2</span>
+    P = 300/500 = 0.6
+  </div>
+
+  <div class="challenge">
+    <h4>H. Challenge Question</h4>
+    <p>A digital wallet company recorded the following successful payment methods yesterday: Mobile money 240, Cards 160, Bank transfer 80, Crypto 40. Total successful payments = 520. One successful payment is chosen at random. Find the probability it is <strong>neither mobile money nor crypto</strong>.</p>
+  </div>
+  <div class="solution">
+    <h4>Complete Solution</h4>
+    <p><strong>Type:</strong> Classical probability + complementary thinking.</p>
+    <p><strong>Why this approach:</strong> “Neither A nor B” means we exclude both groups.</p>
+    <p>Favourable outcomes = Cards + Bank transfer = 160 + 80 = 240</p>
+    <p>Total = 520</p>
+    <p>P = 240/520 = 24/52 = 12/26 = 6/13 ≈ 0.4615</p>
+    <p><strong>Plain English:</strong> Roughly 46.15% chance the payment is either card or bank transfer.</p>
+  </div>
+
+  <div class="recap">
+    <strong>Recap – How to identify basic probability questions:</strong><br>
+    Look for a clear total number of items and a subset that matches the description. Use P = favourable ÷ total.
+  </div>
+</section>
+
+<!-- ===================== TOPIC 2 ===================== -->
+<section id="topic2">
+  <h2>Topic 2: Three Types of Probability</h2>
+
+  <h3>A. What is it?</h3>
+  <p>There are three different ways we can obtain a probability number:</p>
+  <table>
+    <tr>
+      <th>Type</th>
+      <th>Based on</th>
+      <th>When we use it</th>
+    </tr>
+    <tr>
+      <td><strong>Classical / Theoretical</strong></td>
+      <td>Logical counting of equally likely outcomes</td>
+      <td>Coins, dice, cards, random selection from a list</td>
+    </tr>
+    <tr>
+      <td><strong>Experimental / Empirical</strong></td>
+      <td>Actual past data or experiments</td>
+      <td>Loan defaults, transaction success rates, historical sales</td>
+    </tr>
+    <tr>
+      <td><strong>Subjective</strong></td>
+      <td>Expert judgment, experience, opinion</td>
+      <td>Future stock movement, new product success, political risk</td>
+    </tr>
+  </table>
+
+  <h3>B. How do I recognize each one?</h3>
+  <p>
+    <span class="keyword">Classical</span> – “a fair coin”, “a balanced die”, “randomly selected from the list”, “equally likely”
+  </p>
+  <p>
+    <span class="keyword">Experimental</span> – “out of 200 applications”, “from past records”, “in a sample of…”, “historical data shows”
+  </p>
+  <p>
+    <span class="keyword">Subjective</span> – “an analyst believes”, “based on expert opinion”, “management estimates the chance”
+  </p>
+
+  <h3>C. Why do they have different approaches?</h3>
+  <p>Classical assumes perfect symmetry (every outcome has equal chance). Experimental uses real observed frequencies. Subjective is used when we have no data and must rely on judgment.</p>
+
+  <h3>D. Formulas</h3>
+  <div class="formula">
+    Classical: P = Number of favourable outcomes / Total equally likely outcomes<br><br>
+    Experimental: P = Number of times event occurred / Number of trials<br><br>
+    Subjective: No fixed formula – based on belief (0 to 1)
+  </div>
+
+  <h3>E. Solved Example 1 – Easy (Classical)</h3>
+  <p>What is the probability of getting a 4 when rolling a fair six-sided die?</p>
+  <p>P = 1/6 ≈ 0.1667</p>
+
+  <h3>F. Solved Example 2 – University (Experimental – from your notes style)</h3>
+  <p>A bank examined 200 loan applications. 30 customers failed to repay. Find the experimental probability that a customer fails to repay.</p>
+  <p>P(fail) = 30/200 = 0.15</p>
+  <p><strong>Meaning:</strong> Based on past data, there is a 15% chance a customer defaults.</p>
+
+  <h3>G. Solved Example 3 – Exam Level (Subjective)</h3>
+  <p>A financial analyst, after studying market conditions and company reports, believes there is an 80% chance that a particular share price will increase next month. This is a subjective probability. There is no formula to calculate it; it is the analyst’s informed judgment.</p>
+
+  <div class="challenge">
+    <h4>H. Challenge Question</h4>
+    <p>Classify the following three probabilities and calculate the numerical ones where possible:</p>
+    <ol>
+      <li>A fair six-sided die is rolled. Probability of getting an even number.</li>
+      <li>In the last 500 online transactions, 25 failed. Probability a transaction fails.</li>
+      <li>The CFO estimates a 35% chance that interest rates will rise next quarter.</li>
+    </ol>
+  </div>
+  <div class="solution">
+    <h4>Solution</h4>
+    <p>1. Classical. Favourable = 2,3,4,6 → 3 outcomes. P = 3/6 = 0.5</p>
+    <p>2. Experimental. P = 25/500 = 0.05</p>
+    <p>3. Subjective. Value = 0.35 (no calculation possible from data)</p>
+  </div>
+
+  <div class="recap">
+    <strong>Identification tip:</strong> Ask “Where does this number come from?” If from counting equal outcomes → Classical. If from past data → Experimental. If from someone’s opinion → Subjective.
+  </div>
+</section>
+
+<!-- ===================== TOPIC 3 ===================== -->
+<section id="topic3">
+  <h2>Topic 3: Random Experiment, Outcome, Sample Space & Event</h2>
+
+  <h3>A. What is it?</h3>
+  <ul>
+    <li><strong>Random Experiment</strong> – a process whose result cannot be predicted with certainty (tossing a coin, selecting a customer, checking if a payment succeeds).</li>
+    <li><strong>Outcome</strong> – one possible result of the experiment.</li>
+    <li><strong>Sample Space (S)</strong> – the complete list of all possible outcomes.</li>
+    <li><strong>Event</strong> – any collection of one or more outcomes from the sample space. We usually call events A, B, C…</li>
+  </ul>
+
+  <h3>B. Recognition clues</h3>
+  <p>
+    <span class="keyword">sample space</span>
+    <span class="keyword">possible outcomes</span>
+    <span class="keyword">list all outcomes</span>
+    <span class="keyword">define event A as…</span>
+  </p>
+
+  <h3>C. Why we need these ideas</h3>
+  <p>Before we can calculate any probability we must know what the possible results are. Writing the sample space prevents us from missing or double-counting outcomes.</p>
+
+  <h3>D. Notation</h3>
+  <div class="formula">
+    S = {outcome1, outcome2, …}<br>
+    Event A ⊂ S
+  </div>
+
+  <h3>E–G. Progressive Examples</h3>
+  <div class="step">
+    <strong>Easy:</strong> Coin toss → S = {H, T}
+  </div>
+  <div class="step">
+    <strong>University:</strong> Selecting one investment from {Government bonds, Company shares, Bank deposits} → S = {GB, CS, BD}
+  </div>
+  <div class="step">
+    <strong>Exam:</strong> Two consecutive independent mobile payments, each can Succeed (S) or Fail (F).<br>
+    Sample space S = {SS, SF, FS, FF}
+  </div>
+
+  <div class="challenge">
+    <h4>Challenge</h4>
+    <p>An analyst selects two stocks one after another without replacement from a portfolio of 6 banking and 4 technology stocks. Write the sample space in terms of B (banking) and T (technology) and state how many outcomes are possible.</p>
+  </div>
+  <div class="solution">
+    <p>Possible ordered outcomes: BB, BT, TB, TT. However, because the stocks are selected from finite groups, we usually work with probabilities rather than listing every individual stock. The sample space of interest is the sequence of types: first and second stock types.</p>
+    <p>Number of ways: Total stocks = 10. First selection has 10 choices, second has 9 → 90 ordered pairs. For type sequences we calculate probabilities later using conditional methods.</p>
+  </div>
+</section>
+
+<!-- ===================== TOPIC 4 ===================== -->
+<section id="topic4">
+  <h2>Topic 4: Complementary Events</h2>
+
+  <h3>A. What is it?</h3>
+  <p>The complement of event A (written A′ or A<sup>c</sup> or “not A”) is the event that A does <strong>not</strong> happen.</p>
+  <p>If A is “customer defaults”, then A′ is “customer does not default (repays the loan)”.</p>
+
+  <h3>B. Recognition keywords</h3>
+  <p>
+    <span class="keyword">does not</span>
+    <span class="keyword">neither</span>
+    <span class="keyword">fails to</span>
+    <span class="keyword">not A</span>
+    <span class="keyword">complement</span>
+    <span class="keyword">at least one</span> (sometimes solved via complement)
+  </p>
+
+  <h3>C. Why a separate idea?</h3>
+  <p>Sometimes it is much easier to calculate the probability that something fails and then subtract from 1, than to calculate all the ways it can succeed.</p>
+
+  <h3>D. Formula</h3>
+  <div class="formula">
+    P(A′) = 1 − P(A)
+  </div>
+  <p>Also: P(A) + P(A′) = 1</p>
+
+  <h3>E. Easy Example (from your notes)</h3>
+  <p>A bank estimates P(customer fails to repay) = 0.15. Find the probability the customer will repay.</p>
+  <p>P(repay) = 1 − 0.15 = 0.85</p>
+
+  <h3>F. University Example</h3>
+  <p>Probability that a mobile banking transaction is successful = 0.92. Find the probability it fails.</p>
+  <p>P(fail) = 1 − 0.92 = 0.08</p>
+
+  <h3>G. Exam-level use of complement</h3>
+  <p>“At least one of two independent transactions succeeds.” It is often easier to calculate “both fail” and subtract from 1.</p>
+
+  <div class="challenge">
+    <h4>Challenge</h4>
+    <p>The probability that a new FinTech app crashes on first launch is 0.07. What is the probability that it does not crash?</p>
+  </div>
+  <div class="solution">
+    <p>P(does not crash) = 1 − 0.07 = 0.93</p>
+  </div>
+
+  <div class="recap">
+    <strong>Identification:</strong> If the question asks for the opposite of an event whose probability you already know (or can easily find), use the complement rule.
+  </div>
+</section>
+
+<!-- ===================== TOPIC 5 ===================== -->
+<section id="topic5">
+  <h2>Topic 5: Mutually Exclusive Events</h2>
+
+  <h3>A. What is it?</h3>
+  <p>Two events are mutually exclusive if they <strong>cannot happen at the same time</strong>. There is no overlap.</p>
+  <p>Example: Selecting one investment type – the investment cannot be both a government bond and a company share at the same moment.</p>
+
+  <h3>B. Recognition keywords</h3>
+  <p>
+    <span class="keyword">cannot occur together</span>
+    <span class="keyword">or</span> (when no overlap is possible)
+    <span class="keyword">either … or … but not both</span>
+    <span class="keyword">disjoint</span>
+    <span class="keyword">mutually exclusive</span>
+  </p>
+  <p>Also look at the context: if only one item is selected from categories that do not overlap, the events are mutually exclusive.</p>
+
+  <h3>C. Why a separate formula?</h3>
+  <p>When events cannot overlap, we do not need to subtract any double-counted probability. The simple sum works.</p>
+
+  <h3>D. Formula (Addition Rule for Mutually Exclusive Events)</h3>
+  <div class="formula">
+    P(A or B) = P(A ∪ B) = P(A) + P(B)
+  </div>
+  <p>Because P(A and B) = 0.</p>
+
+  <h3>E. Solved Example 1 – Easy (from your notes)</h3>
+  <p>Investment options: Government bonds 40, Company shares 35, Bank deposits 25. Total 100.</p>
+  <p>Let A = Government bonds, B = Company shares.</p>
+  <p>P(A) = 40/100 = 0.4<br>
+  P(B) = 35/100 = 0.35<br>
+  P(A or B) = 0.4 + 0.35 = 0.75</p>
+  <p>They are mutually exclusive because only one option is selected.</p>
+
+  <h3>F. Solved Example 2 – Your Assignment Style</h3>
+  <p>From Assignment 2 Question 2 (accounting firm):</p>
+  <p>ACCA 25, CA 20, CMA 15, Other 40. Total 100.</p>
+  <p>A = ACCA, B = CA.</p>
+  <p>P(A) = 25/100 = 0.25<br>
+  P(B) = 20/100 = 0.20</p>
+  <p>Are A and B mutually exclusive? Yes – an employee has only one primary qualification category in this classification.</p>
+  <p>P(A or B) = 0.25 + 0.20 = 0.45</p>
+  <p>Verification of addition rule: since mutually exclusive, P(A ∪ B) = P(A) + P(B) holds exactly.</p>
+
+  <h3>G. Exam Level</h3>
+  <p>A bank receives 300 loan applications: 180 approved, 80 rejected, 40 pending. Find P(approved or rejected).</p>
+  <p>P = 180/300 + 80/300 = 260/300 ≈ 0.8667</p>
+  <p>(Pending is excluded; approved and rejected cannot both be true for the same application.)</p>
+
+  <div class="challenge">
+    <h4>Challenge Question</h4>
+    <p>An investment company classifies 100 projects: 55 profit, 30 loss, 15 break-even. Find the probability that a randomly selected project generates a profit OR a loss. Are these events mutually exclusive? Explain.</p>
+  </div>
+  <div class="solution">
+    <p><strong>Identification:</strong> Mutually exclusive addition rule.</p>
+    <p>P(profit or loss) = 55/100 + 30/100 = 0.85</p>
+    <p>Yes, mutually exclusive – a project cannot both make a profit and a loss at the same time under this classification.</p>
+  </div>
+
+  <div class="recap">
+    <strong>Key test:</strong> Can both events happen together for the same single selection? If the answer is clearly “No”, use P(A) + P(B).
+  </div>
+</section>
+
+<!-- ===================== TOPIC 6 ===================== -->
+<section id="topic6">
+  <h2>Topic 6: Non-Mutually Exclusive Events (General Addition Rule)</h2>
+
+  <h3>A. What is it?</h3>
+  <p>Events that <strong>can happen at the same time</strong>. There is an overlap (intersection).</p>
+  <p>Example: A customer can have both a savings account and a current account.</p>
+
+  <h3>B. Recognition keywords</h3>
+  <p>
+    <span class="keyword">both</span>
+    <span class="keyword">and</span>
+    <span class="keyword">overlap</span>
+    <span class="keyword">intersection</span>
+    <span class="keyword">have both</span>
+    <span class="keyword">or</span> (when overlap is possible)
+  </p>
+  <p>Look for a number that belongs to both groups.</p>
+
+  <h3>C. Why the formula changes</h3>
+  <p>If we simply add P(A) + P(B) we count the overlap twice. We must subtract the intersection once so that those outcomes are counted only once.</p>
+
+  <h3>D. Formula</h3>
+  <div class="formula">
+    P(A or B) = P(A ∪ B) = P(A) + P(B) − P(A ∩ B)
+  </div>
+  <p>Where P(A ∩ B) is the probability both occur.</p>
+
+  <h3>E. Easy Example (from your notes)</h3>
+  <p>Bank has 200 customers. 120 have savings, 90 have current, 50 have both.</p>
+  <p>P(savings or current) = 120/200 + 90/200 − 50/200 = 160/200 = 0.8</p>
+
+  <h3>F. University Example (Your Assignment 2 style)</h3>
+  <p>200 students surveyed. 120 use mobile banking (A), 90 use digital investment apps (B), 50 use both.</p>
+  <p>P(A) = 120/200 = 0.6<br>
+  P(B) = 90/200 = 0.45<br>
+  P(A ∩ B) = 50/200 = 0.25</p>
+  <p>P(A or B) = 0.6 + 0.45 − 0.25 = 0.80</p>
+  <p>P(neither) = 1 − 0.80 = 0.20</p>
+
+  <h3>G. Exam Level</h3>
+  <p>An accounting firm has 500 clients. 300 file income tax returns, 250 use bookkeeping, 150 use both. Find P(tax or bookkeeping).</p>
+  <p>P = 300/500 + 250/500 − 150/500 = 400/500 = 0.8</p>
+
+  <div class="challenge">
+    <h4>Challenge</h4>
+    <p>A financial institution has 400 investors. 220 invest in mutual funds, 160 in government bonds, 80 in both. Find the probability that a randomly selected investor invests in mutual funds OR government bonds. Also find the probability that the investor invests in neither.</p>
+  </div>
+  <div class="solution">
+    <p>P(MF or Bonds) = 220/400 + 160/400 − 80/400 = 300/400 = 0.75</p>
+    <p>P(neither) = 1 − 0.75 = 0.25</p>
+  </div>
+
+  <div class="warning-box">
+    <strong>Common mistake:</strong> Students forget to subtract the intersection and get an answer greater than 1, which is impossible.
+  </div>
+</section>
+
+<!-- ===================== TOPIC 7 ===================== -->
+<section id="topic7">
+  <h2>Topic 7: Independent Events</h2>
+
+  <h3>A. What is it?</h3>
+  <p>Two events are independent if the occurrence of one does <strong>not change</strong> the probability of the other.</p>
+  <p>Classic example: Success of the first online transaction does not affect the success of a completely separate second transaction.</p>
+
+  <h3>B. Recognition keywords</h3>
+  <p>
+    <span class="keyword">independent</span>
+    <span class="keyword">does not affect</span>
+    <span class="keyword">with replacement</span>
+    <span class="keyword">separate</span>
+    <span class="keyword">two different customers</span>
+    <span class="keyword">assume independence</span>
+  </p>
+
+  <h3>C. Why the multiplication rule?</h3>
+  <p>When events do not influence each other, the probability that both happen is simply the product of their individual probabilities.</p>
+
+  <h3>D. Formula</h3>
+  <div class="formula">
+    P(A and B) = P(A ∩ B) = P(A) × P(B)
+  </div>
+  <p>Also useful: P(at least one) = 1 − P(none)</p>
+
+  <h3>E. Easy Example (Your Assignment 2 Question 3)</h3>
+  <p>P(first transaction successful) = 0.90<br>
+  P(second successful) = 0.80<br>
+  Independent.</p>
+  <p>1. P(both successful) = 0.90 × 0.80 = 0.72</p>
+  <p>2. P(both fail) = (1−0.90)×(1−0.80) = 0.10 × 0.20 = 0.02</p>
+  <p>3. P(at least one successful) = 1 − 0.02 = 0.98</p>
+  <p>4. They are independent because the success of one does not change the success probability of the other (given in the question).</p>
+
+  <h3>F & G. Further practice</h3>
+  <p>Two different customers apply for loans. P(default of first) = 0.12, P(default of second) = 0.15. Assuming independence, P(both default) = 0.12 × 0.15 = 0.018.</p>
+
+  <div class="challenge">
+    <h4>Challenge</h4>
+    <p>Three independent payment gateways each have a 0.04 probability of being down. Find the probability that at least one is down.</p>
+  </div>
+  <div class="solution">
+    <p>P(all up) = 0.96 × 0.96 × 0.96 = 0.884736</p>
+    <p>P(at least one down) = 1 − 0.884736 ≈ 0.1153</p>
+  </div>
+</section>
+
+<!-- ===================== TOPIC 8 ===================== -->
+<section id="topic8">
+  <h2>Topic 8: Dependent Events</h2>
+
+  <h3>A. What is it?</h3>
+  <p>Events are dependent when the outcome of the first event <strong>changes</strong> the probability of the second event.</p>
+  <p>Most common situation: sampling <strong>without replacement</strong>.</p>
+
+  <h3>B. Recognition keywords</h3>
+  <p>
+    <span class="keyword">without replacement</span>
+    <span class="keyword">the first was…</span>
+    <span class="keyword">given that the first</span>
+    <span class="keyword">then</span>
+    <span class="keyword">remaining</span>
+  </p>
+
+  <h3>C. Why different treatment?</h3>
+  <p>After the first selection the total number of items (and the number of favourable items) has changed. We must update the probability for the second event.</p>
+
+  <h3>D. Formula</h3>
+  <div class="formula">
+    P(A and B) = P(A) × P(B|A)
+  </div>
+  <p>Where P(B|A) means “probability of B given that A has already occurred”.</p>
+
+  <h3>E. Solved Example (Your Assignment 2 Question 4)</h3>
+  <p>Portfolio: 10 stocks – 6 banking, 4 technology. Two stocks selected without replacement.</p>
+  <p>A = first is banking, B = second is banking.</p>
+  <ol>
+    <li>P(A) = 6/10 = 0.6</li>
+    <li>P(B|A) = 5/9 (one banking stock already taken, 9 left)</li>
+    <li>P(both banking) = (6/10)×(5/9) = 30/90 = 1/3 ≈ 0.333</li>
+    <li>P(first technology and second banking) = (4/10)×(6/9) = 24/90 = 0.2667</li>
+    <li>Dependent because the first selection changes the composition of the remaining portfolio.</li>
+  </ol>
+
+  <div class="challenge">
+    <h4>Challenge</h4>
+    <p>A box of 12 invoices contains 5 that have errors. An auditor draws two invoices without replacement. Find the probability that both have errors.</p>
+  </div>
+  <div class="solution">
+    <p>P(both errors) = (5/12) × (4/11) = 20/132 ≈ 0.1515</p>
+  </div>
+</section>
+
+<!-- ===================== TOPIC 9 ===================== -->
+<section id="topic9">
+  <h2>Topic 9: Conditional Probability</h2>
+
+  <h3>A. What is it?</h3>
+  <p>Conditional probability is the probability of an event <strong>given that another event has already occurred</strong>.</p>
+  <p>We write P(A|B) and read it “probability of A given B”.</p>
+
+  <h3>B. Recognition keywords – MOST IMPORTANT</h3>
+  <p>
+    <span class="keyword">given that</span>
+    <span class="keyword">given</span>
+    <span class="keyword">if it is known that</span>
+    <span class="keyword">among those who</span>
+    <span class="keyword">provided that</span>
+  </p>
+  <p>Whenever you see “given”, you are almost certainly dealing with conditional probability.</p>
+
+  <h3>C. Why a separate formula?</h3>
+  <p>We are no longer working with the original full sample space. The sample space has been reduced to only the cases where B has occurred. We must restrict our attention to that reduced space.</p>
+
+  <h3>D. Formula</h3>
+  <div class="formula">
+    P(A|B) = P(A ∩ B) / P(B)
+  </div>
+  <p>Provided P(B) ≠ 0.</p>
+
+  <h3>E. Easy Example (from your Conditional Probability notes)</h3>
+  <p>50 customers surveyed. 30 bought Product B. 15 bought both A and B. What is P(bought A | bought B)?</p>
+  <p>P(A|B) = 15/30 = 0.5</p>
+
+  <h3>F. University Example</h3>
+  <p>From the customer type table in your notes:</p>
+  <table>
+    <tr><th></th><th>Premium</th><th>Not Premium</th><th>Total</th></tr>
+    <tr><td>New</td><td>60</td><td>140</td><td>200</td></tr>
+    <tr><td>Returning</td><td>90</td><td>110</td><td>200</td></tr>
+    <tr><td>Total</td><td>150</td><td>250</td><td>400</td></tr>
+  </table>
+  <p>a) P(Premium | Returning) = 90/200 = 0.45</p>
+  <p>b) P(Returning | Premium) = 90/150 = 0.60</p>
+  <p>Notice the two answers are different – order matters in conditional probability.</p>
+
+  <h3>G. Exam Level</h3>
+  <p>80 customers visited a website. 50 added items to cart. 30 both visited and added to cart. Find P(added to cart | visited).</p>
+  <p>P = 30/80 = 0.375</p>
+  <p>(Note: the “both” figure is already the intersection.)</p>
+
+  <div class="challenge">
+    <h4>Challenge (from your notes style)</h4>
+    <p>A supermarket survey of 5 customers:</p>
+    <table>
+      <tr><th>Customer</th><th>Product A</th><th>Product B</th></tr>
+      <tr><td>1</td><td>Yes</td><td>Yes</td></tr>
+      <tr><td>2</td><td>Yes</td><td>No</td></tr>
+      <tr><td>3</td><td>No</td><td>Yes</td></tr>
+      <tr><td>4</td><td>Yes</td><td>Yes</td></tr>
+      <tr><td>5</td><td>No</td><td>Yes</td></tr>
+    </table>
+    <p>If a customer is known to have purchased Product B, what is the probability they also purchased Product A?</p>
+  </div>
+  <div class="solution">
+    <p>Customers who bought B: 1, 3, 4, 5 → 4 customers.</p>
+    <p>Among them, who also bought A: 1 and 4 → 2 customers.</p>
+    <p>P(A|B) = 2/4 = 0.5</p>
+  </div>
+</section>
+
+<!-- ===================== TOPIC 10 ===================== -->
+<section id="topic10">
+  <h2>Topic 10: Law of Total Probability</h2>
+
+  <h3>A. What is it?</h3>
+  <p>When an event can happen through several different mutually exclusive routes (or sources), the total probability is the sum of the probabilities of each route.</p>
+
+  <h3>B. Recognition</h3>
+  <p>
+    <span class="keyword">two bags / two machines / two campaigns</span>
+    <span class="keyword">selected randomly then…</span>
+    <span class="keyword">overall probability</span>
+    <span class="keyword">from different sources</span>
+  </p>
+
+  <h3>C & D. Formula</h3>
+  <div class="formula">
+    P(R) = P(R|A)P(A) + P(R|B)P(B) + …
+  </div>
+  <p>We weight each conditional probability by how likely that source is.</p>
+
+  <h3>E. Classic Example (from your notes)</h3>
+  <p>Bag A: 3 red, 2 blue. Bag B: 1 red, 4 blue. A bag is chosen at random, then a ball is drawn.</p>
+  <p>P(Red) = (3/5)(1/2) + (1/5)(1/2) = 3/10 + 1/10 = 0.4</p>
+  <p>P(Blue) = 1 − 0.4 = 0.6</p>
+
+  <h3>F. Marketing Campaign Example</h3>
+  <p>Campaign A attracts 60% of customers, 30% of them purchase.<br>
+  Campaign B attracts 40%, 20% of them purchase.</p>
+  <p>P(Purchase) = (0.30)(0.60) + (0.20)(0.40) = 0.18 + 0.08 = 0.26</p>
+  <p>P(No purchase) = 1 − 0.26 = 0.74</p>
+
+  <div class="challenge">
+    <h4>Challenge</h4>
+    <p>Spam filter: 30% of emails are spam. Filter correctly flags spam 90% of the time. It incorrectly flags non-spam as spam 5% of the time. Find the probability that a randomly selected email is classified as spam.</p>
+  </div>
+  <div class="solution">
+    <p>P(classified spam) = (0.90)(0.30) + (0.05)(0.70) = 0.27 + 0.035 = 0.305</p>
+  </div>
+</section>
+
+<!-- ===================== TOPIC 11 ===================== -->
+<section id="topic11">
+  <h2>Topic 11: Bayes’ Theorem – Special Deep Training</h2>
+
+  <h3>A. What is it really?</h3>
+  <p>Bayes’ theorem allows us to <strong>reverse</strong> a conditional probability. We know P(Test positive | Disease) and we want P(Disease | Test positive).</p>
+  <p>In plain language: We update our belief about the cause after observing the effect.</p>
+
+  <h3>B. How to recognize a Bayes question</h3>
+  <p>
+    <span class="keyword">given that the test is positive</span>
+    <span class="keyword">given that the product is defective</span>
+    <span class="keyword">given that the email was classified as spam</span>
+    <span class="keyword">what is the probability it actually came from…</span>
+    <span class="keyword">posterior probability</span>
+  </p>
+  <p>Key signal: You are given information in one direction and asked for the probability in the opposite direction.</p>
+
+  <h3>C. Why we need it</h3>
+  <p>Medical tests, spam filters, fraud detection, quality control – all give us “forward” probabilities. Bayes turns them into the probabilities managers actually care about.</p>
+
+  <h3>D. Formula</h3>
+  <div class="formula">
+    P(A|B) = [P(B|A) × P(A)] / P(B)
+  </div>
+  <p>Where P(B) is usually found by the Law of Total Probability.</p>
+
+  <h3>E. Easy Example – Bag of balls</h3>
+  <p>Same bags as before. A red ball is drawn. What is the probability it came from Bag A?</p>
+  <p>P(A|Red) = [(3/5)(1/2)] / 0.4 = (0.3) / 0.4 = 0.75</p>
+
+  <h3>F. Spam Filter (Your notes)</h3>
+  <p>P(Spam) = 0.30, P(Non-spam) = 0.70<br>
+  P(Classified spam | Spam) = 0.90<br>
+  P(Classified spam | Non-spam) = 0.05</p>
+  <p>We already calculated P(Classified spam) = 0.305</p>
+  <p>P(actually spam | classified spam) = (0.90 × 0.30) / 0.305 ≈ 0.270 / 0.305 ≈ 0.8852</p>
+  <p><strong>Meaning:</strong> If the filter says “spam”, there is about an 88.5% chance it really is spam.</p>
+
+  <h3>G. Cyber-attack / Fraud style</h3>
+  <p>2% of connections are actual attacks.<br>
+  System detects attack 95% of the time when there is one.<br>
+  False alarm rate = 3%.</p>
+  <p>P(Attack | Alert) = (0.95 × 0.02) / [(0.95 × 0.02) + (0.03 × 0.98)] = 0.019 / (0.019 + 0.0294) = 0.019 / 0.0484 ≈ 0.3926</p>
+  <p>Even with a good detector, a positive alert has only about 39% chance of being a real attack because attacks are rare.</p>
+
+  <h3>H. Multiple machines (Exam favourite)</h3>
+  <p>Machine A: 50% of products, 2% defective<br>
+  Machine B: 30%, 3% defective<br>
+  Machine C: 20%, 5% defective</p>
+  <p>A defective product is found. Probability it came from Machine C?</p>
+  <p>P(C|Def) = (0.05 × 0.20) / [(0.02×0.50) + (0.03×0.30) + (0.05×0.20)] = 0.01 / (0.01 + 0.009 + 0.01) = 0.01 / 0.029 ≈ 0.3448</p>
+
+  <div class="challenge">
+    <h4>Advanced Challenge</h4>
+    <p>A university system flags students at risk of failing. 15% of students are truly at risk. The system correctly identifies an at-risk student 80% of the time. It incorrectly flags a non-at-risk student 10% of the time. If a student is flagged as at risk, what is the probability the student is actually at risk?</p>
+  </div>
+  <div class="solution">
+    <p>P(AtRisk | Flagged) = (0.80 × 0.15) / [(0.80 × 0.15) + (0.10 × 0.85)] = 0.12 / (0.12 + 0.085) = 0.12 / 0.205 ≈ 0.5854</p>
+    <p>Even after being flagged, the student has only about a 58.5% chance of truly being at risk.</p>
+  </div>
+
+  <div class="danger-box">
+    <strong>Most common Bayes mistake:</strong> Students use the forward probability P(Test+|Disease) as if it were the answer. That is not what the question asks. Always reverse it with Bayes.
+  </div>
+</section>
+
+<!-- ===================== DECISION SYSTEM ===================== -->
+<section id="decision">
+  <h2>Formula Decision-Making System</h2>
+  <p>Whenever you face a probability question, ask yourself these questions in order:</p>
+
+  <div class="flowchart">
+    <div class="flow-item">1. Does the question contain “given that / if / among those”?</div>
+    <div class="arrow">↓ Yes</div>
+    <div class="flow-item">Conditional or Bayes</div>
+    <p style="margin:1rem 0;">Is it asking for the reverse direction (cause given effect)? → <strong>Bayes</strong><br>
+    Otherwise → ordinary <strong>Conditional</strong></p>
+    
+    <div class="flow-item">2. Is it asking for A AND B (both)?</div>
+    <div class="arrow">↓</div>
+    <p>Are the events independent (or with replacement)? → Multiply P(A)×P(B)<br>
+    Are they dependent / without replacement? → P(A)×P(B|A)</p>
+
+    <div class="flow-item">3. Is it asking for A OR B?</div>
+    <div class="arrow">↓</div>
+    <p>Can they happen together? → P(A)+P(B)−P(A∩B)<br>
+    Cannot happen together? → P(A)+P(B)</p>
+
+    <div class="flow-item">4. Is it asking for the opposite / neither / at least one?</div>
+    <div class="arrow">↓</div>
+    <p>Often easiest via complement: 1 − P(the easy event)</p>
+  </div>
+
+  <h3>Quick Reference Table</h3>
+  <table>
+    <tr>
+      <th>You see…</th>
+      <th>Think…</th>
+      <th>Formula</th>
+    </tr>
+    <tr>
+      <td>“given that”</td>
+      <td>Conditional</td>
+      <td>P(A|B) = P(A∩B)/P(B)</td>
+    </tr>
+    <tr>
+      <td>“given that” + reverse direction</td>
+      <td>Bayes</td>
+      <td>P(A|B) = P(B|A)P(A)/P(B)</td>
+    </tr>
+    <tr>
+      <td>“both” + independent</td>
+      <td>Multiplication</td>
+      <td>P(A)P(B)</td>
+    </tr>
+    <tr>
+      <td>“both” + without replacement</td>
+      <td>Dependent multiplication</td>
+      <td>P(A)P(B|A)</td>
+    </tr>
+    <tr>
+      <td>“or” + no overlap possible</td>
+      <td>Mutually exclusive addition</td>
+      <td>P(A)+P(B)</td>
+    </tr>
+    <tr>
+      <td>“or” + possible overlap</td>
+      <td>General addition</td>
+      <td>P(A)+P(B)−P(A∩B)</td>
+    </tr>
+    <tr>
+      <td>“neither” / “at least one”</td>
+      <td>Complement</td>
+      <td>1 − P(…)</td>
+    </tr>
+  </table>
+</section>
+
+<!-- ===================== WHICH FORMULA ===================== -->
+<section id="which-formula">
+  <h2>WHICH FORMULA SHOULD I USE? – Side-by-Side Comparisons</h2>
+
+  <h3>1. Mutually Exclusive vs Non-Mutually Exclusive</h3>
+  <table class="compare-table">
+    <tr><th></th><th>Mutually Exclusive</th><th>Non-Mutually Exclusive</th></tr>
+    <tr><td>Can both happen?</td><td>No</td><td>Yes</td></tr>
+    <tr><td>Keyword clues</td><td>One item selected from distinct categories</td><td>“both”, “have both”, intersection given</td></tr>
+    <tr><td>Formula</td><td>P(A)+P(B)</td><td>P(A)+P(B)−P(A∩B)</td></tr>
+    <tr><td>If you use the wrong one</td><td>You under-count if overlap exists</td><td>You get answer > 1 if no overlap</td></tr>
+  </table>
+
+  <h3>2. Independent vs Dependent</h3>
+  <table class="compare-table">
+    <tr><th></th><th>Independent</th><th>Dependent</th></tr>
+    <tr><td>Does first affect second?</td><td>No</td><td>Yes</td></tr>
+    <tr><td>Typical setting</td><td>Different customers, with replacement, separate trials</td><td>Without replacement, sequential draws from finite group</td></tr>
+    <tr><td>Formula for both</td><td>P(A)×P(B)</td><td>P(A)×P(B|A)</td></tr>
+  </table>
+
+  <h3>3. Conditional Probability vs Bayes’ Theorem</h3>
+  <table class="compare-table">
+    <tr><th></th><th>Ordinary Conditional</th><th>Bayes</th></tr>
+    <tr><td>Direction</td><td>Same direction as given information</td><td>Reverse direction</td></tr>
+    <tr><td>What you are given</td><td>Usually P(A∩B) and P(B)</td><td>P(B|A), P(A), and need total P(B)</td></tr>
+    <tr><td>Typical question</td><td>“Among those who bought B, probability they bought A”</td><td>“Given the product is defective, probability it came from machine C”</td></tr>
+  </table>
+
+  <h3>Two Similar-Looking Questions – Different Formulas</h3>
+  <div class="box">
+    <strong>Question Type X:</strong> 120 students use mobile banking, 90 use investment apps, 50 use both. Find P(uses mobile banking <em>or</em> investment apps).<br>
+    → General addition rule (non-mutually exclusive).
+  </div>
+  <div class="box">
+    <strong>Question Type Y:</strong> 120 students use mobile banking, 90 use investment apps, 50 use both. Find P(uses mobile banking <em>given that</em> the student uses investment apps).<br>
+    → Conditional probability: 50/90.
+  </div>
+  <p>The only difference is the words “or” versus “given that”. That single change completely changes the formula.</p>
+</section>
+
+<!-- ===================== FINAL EXAM ===================== -->
+<section id="exam">
+  <h2>Final Mixed University-Level Examination (20 Questions)</h2>
+  <p>Do not look at the answer key until you have attempted every question. The questions are deliberately mixed and some wording is designed to be slightly confusing – exactly as in real exams.</p>
+
+  <h3>Questions</h3>
+  <ol>
+    <li>A payment processor handled 400 transactions: JazzCash 150, Easypaisa 120, Bank transfer 80, Cards 50. One transaction is selected at random. Find the probability it is neither JazzCash nor Cards.</li>
+    <li>P(loan approved) = 0.72. What is the probability a randomly chosen application is not approved?</li>
+    <li>An investment portfolio has 8 equity and 5 bond funds. Two funds are selected without replacement. Find the probability both are equity funds.</li>
+    <li>In a survey of 250 customers, 140 have a credit card, 110 have a personal loan, 60 have both. Find the probability a customer has a credit card or a personal loan.</li>
+    <li>Two independent servers each have 0.03 probability of failure. Find the probability that at least one fails.</li>
+    <li>From the table: New customers 200 (60 premium), Returning 200 (90 premium). Find P(customer is New | Premium).</li>
+    <li>Machine A produces 40% of items (defect rate 3%), Machine B 60% (defect rate 5%). An item is found defective. What is the probability it came from Machine A?</li>
+    <li>A fair die is rolled. Let A = even number, B = number greater than 4. Are A and B mutually exclusive? Find P(A or B).</li>
+    <li>P(A) = 0.4, P(B) = 0.5, P(A∩B) = 0.15. Find P(A|B) and P(A∪B).</li>
+    <li>Three consecutive independent transactions each succeed with probability 0.95. Find the probability that all three succeed.</li>
+    <li>A box contains 7 good and 3 defective chips. Two chips are drawn without replacement. Find the probability that the second is defective given that the first was good.</li>
+    <li>Spam prior = 25%. True positive rate = 92%, false positive rate = 4%. An email is classified as spam. Find the probability it is actually spam.</li>
+    <li>Explain in one sentence why the addition rule for mutually exclusive events does not subtract an intersection term.</li>
+    <li>200 students: 120 mobile banking, 90 investment apps, 50 both. Find the probability a student uses neither application.</li>
+    <li>An analyst selects one stock from 10 banking and 6 technology stocks. Find P(banking or technology). Why is this different from most “or” questions?</li>
+    <li>P(first transaction succeeds) = 0.88, P(second succeeds | first succeeded) = 0.91. Find P(both succeed). What does the given information tell you about independence?</li>
+    <li>A company has three suppliers: A 50%, B 30%, C 20%. Defect rates 1%, 4%, 7% respectively. Find the total probability an item is defective.</li>
+    <li>Using the data in question 17, given that an item is defective, find the probability it came from supplier C.</li>
+    <li>Construct a small probability tree for two sequential draws without replacement from a group of 5 red and 3 blue items, showing the probabilities on each branch for the second draw.</li>
+    <li>A question says: “Find the probability that a customer who already has a savings account also opens a current account.” Which formula family does this belong to, and why?</li>
+  </ol>
+
+  <h3>Answer Key with Formula Identification</h3>
+  <div class="solution">
+    <p><strong>1.</strong> Classical. Favourable = 120+80=200. P=200/400=0.5</p>
+    <p><strong>2.</strong> Complement. 1−0.72=0.28</p>
+    <p><strong>3.</strong> Dependent. (8/13)×(7/12)=56/156≈0.3590</p>
+    <p><strong>4.</strong> General addition. 140/250+110/250−60/250=190/250=0.76</p>
+    <p><strong>5.</strong> Independent + complement. 1−(0.97)²=1−0.9409=0.0591</p>
+    <p><strong>6.</strong> Conditional. 60/150=0.4</p>
+    <p><strong>7.</strong> Bayes. P(A|Def)=(0.03×0.4)/(0.03×0.4+0.05×0.6)=0.012/0.042≈0.2857</p>
+    <p><strong>8.</strong> Not mutually exclusive (6 is in both). P(A∪B)=3/6+2/6−1/6=4/6=2/3</p>
+    <p><strong>9.</strong> P(A|B)=0.15/0.5=0.3; P(A∪B)=0.4+0.5−0.15=0.75</p>
+    <p><strong>10.</strong> Independent multiplication. 0.95³=0.857375</p>
+    <p><strong>11.</strong> Conditional (dependent). 3/9=1/3</p>
+    <p><strong>12.</strong> Bayes. (0.92×0.25)/(0.92×0.25+0.04×0.75)=0.23/0.26≈0.8846</p>
+    <p><strong>13.</strong> Because the intersection is empty (probability zero), so there is nothing to subtract.</p>
+    <p><strong>14.</strong> Complement of union. 1−(0.6+0.45−0.25)=1−0.8=0.2</p>
+    <p><strong>15.</strong> P=1 (certain). Every stock is either banking or technology; the events cover the whole sample space.</p>
+    <p><strong>16.</strong> 0.88×0.91=0.8008. The fact that the second probability is given as conditional shows the events are treated as dependent (or at least we are not assuming independence).</p>
+    <p><strong>17.</strong> Total probability. 0.01×0.5+0.04×0.3+0.07×0.2=0.005+0.012+0.014=0.031</p>
+    <p><strong>18.</strong> Bayes. (0.07×0.2)/0.031=0.014/0.031≈0.4516</p>
+    <p><strong>19.</strong> Tree: First Red (5/8) then Red (4/7) or Blue (3/7); First Blue (3/8) then Red (5/7) or Blue (2/7).</p>
+    <p><strong>20.</strong> Conditional probability. The phrase “who already has a savings account” is exactly “given that the customer has a savings account”.</p>
+  </div>
+</section>
+
+<footer>
+  <p>Probability Master Guide for FinTech Students<br>
+  Built from your course materials – Assignment 2, Conditional Probability notes, and related resources.<br>
+  Focus on understanding, not memorization. Practice identifying the question type before calculating.</p>
+</footer>
+
+</div>
+</body>
+</html>
